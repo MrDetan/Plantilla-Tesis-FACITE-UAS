@@ -1,0 +1,196 @@
+% !TEX program = xelatex
+% ============================================================================
+% PLANTILLA OFICIAL EN LATEX — TESIS DE GRADO
+% Universidad Autónoma de Sinaloa (UAS)
+% Facultad de Ciencias de la Tierra y el Espacio (FACITE)
+% Basada en la "Guía para la Elaboración de Tesis de Grado" (Anexos 1, 2 y 3)
+% ============================================================================
+\documentclass[12pt,letterpaper,oneside]{report}
+
+% ── 1. DATOS GENERALES DE LA TESIS (EDITA SOLO ESTE BLOQUE) ─────────────────
+\newcommand{\TituloTesis}{TÍTULO COMPLETO DE LA TESIS DE GRADO EN MAYÚSCULAS}
+\newcommand{\GradoAcademico}{Licenciatura en: Ingeniería Geodésica} % O: Maestría en: ... / Geomática / Astronomía
+\newcommand{\NombreAlumno}{Nombre Completo del Alumno}
+\newcommand{\NombreDirector}{Nombre del (los) Director(es) de Tesis}
+\newcommand{\LugarFecha}{Culiacán, Sinaloa a 8 de diciembre de 2026}
+
+% ── 2. FORMATO DE PÁGINA Y MÁRGENES (Anexo 2) ───────────────────────────────
+% Hoja carta (21.59 x 27.94 cm): sup/inf/der = 2.54 cm, izquierdo = 3.0 cm
+\usepackage[
+  letterpaper,
+  top=2.54cm,
+  bottom=2.54cm,
+  right=2.54cm,
+  left=3.0cm
+]{geometry}
+
+% ── 3. TIPOGRAFÍA ARIAL 12pt E IDIOMA (Anexo 2) ─────────────────────────────
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{csquotes}
+
+% Interlineado 1.5 en texto principal (Anexo 2)
+\usepackage{setspace}
+\onehalfspacing
+
+% Notas al pie de página en Arial de 9 puntos (Anexo 2)
+\makeatletter
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\makeatother
+
+% ── 4. NUMERACIÓN DE PÁGINAS (Anexo 2) ──────────────────────────────────────
+% Extremo inferior exterior (abajo a la derecha en oneside), excepto portada
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Aplicar también en las primeras páginas de cada capítulo (estilo plain)
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ── 5. TÍTULOS DE CAPÍTULOS Y APARTADOS (Anexo 2) ───────────────────────────
+% En forma de oración, justificados a la izquierda y en negritas (Arial)
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries\raggedright}
+  {Capítulo \thechapter.\ }{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries\raggedright}
+  {\thesection\ }{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries\raggedright}
+  {\thesubsection\ }{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries\raggedright}
+  {\thesubsubsection\ }{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ── 6. TABLAS, FIGURAS Y ECUACIONES (Anexo 2) ───────────────────────────────
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{pdfpages} % Para insertar el PDF del oficio de aprobación si se desea
+
+% Numeración secuencial e independiente por tipo en todo el documento (Anexo 2)
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+
+% Títulos de tablas (arriba, centrado, Arial 12pt, negrita SOLO "Tabla N.")
+% Títulos de figuras (abajo, centrado, Arial 12pt, negrita SOLO "Figura N.")
+\usepackage{caption}
+\captionsetup{
+  font={normalsize},
+  labelfont=bf,
+  textfont=normalfont,
+  justification=centering,
+  labelsep=period
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+% Comando auxiliar para indicar la fuente bajo tablas o figuras
+\newcommand{\fuentetabla}[1]{%
+  \par\vspace{4pt}\centering{\fontsize{10}{12}\selectfont\textit{Fuente: #1}}\par
+}
+
+% ── 7. HIPERVÍNCULOS Y BIBLIOGRAFÍA HARVARD (Sección 17) ────────────────────
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  maxcitenames=2,
+  uniquelist=false,
+  sorting=nyt
+]{biblatex}
+\addbibresource{referencias.bib}
+
+% Nombres de índices según Anexo 1
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{Índice general}
+  \renewcommand{\listtablename}{Índice de tablas}
+  \renewcommand{\listfigurename}{Índice de figuras}
+  \renewcommand{\tablename}{Tabla}
+  \renewcommand{\figurename}{Figura}
+}
+
+% ============================================================================
+\begin{document}
+
+% ── PRELIMINARES (Anexo 1) ──────────────────────────────────────────────────
+\input{preliminares/00_portada}
+
+% Numeración a partir de la hoja siguiente a la portada (Anexo 2)
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\input{preliminares/01_agradecimientos_dedicatorias}
+
+% Índice general
+\tableofcontents
+\clearpage
+
+% Índice de tablas y figuras
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de tablas}
+\listoftables
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de figuras}
+\listoffigures
+\clearpage
+
+% Lista de abreviaturas y tabla de símbolos
+\input{preliminares/02_abreviaturas_simbolos}
+
+% Resumen en español e inglés (Abstract)
+\input{preliminares/03_resumen_abstract}
+
+% ── CUERPO DE LA TESIS (Anexo 1) ────────────────────────────────────────────
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{capitulos/01_introduccion}
+\include{capitulos/02_antecedentes}
+\include{capitulos/03_metodologia}
+\include{capitulos/04_resultados}
+\include{capitulos/05_conclusiones}
+
+% ── CITAS Y REFERENCIAS BIBLIOGRÁFICAS (Sección 17 — Harvard, interlineado 1.0)
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Citas y referencias bibliográficas}
+{\singlespacing
+\printbibliography[title={Citas y referencias bibliográficas}]
+}
+
+% ── ANEXOS (Anexo 1 y Sección 19) ───────────────────────────────────────────
+\appendix
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries\raggedright}
+  {Anexo \thechapter.\ }{0pt}{}
+\include{capitulos/anexos}
+
+\end{document}

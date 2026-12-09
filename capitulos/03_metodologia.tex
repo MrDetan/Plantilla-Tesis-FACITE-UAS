@@ -1,0 +1,29 @@
+% ============================================================================
+% CAPÍTULO 3. METODOLOGÍA (Sección 14 y Anexo 1)
+% Nota de la guía: redactar en PASADO explicando cómo se llevó a cabo la
+% investigación, el personal colaborador, y el material y equipo empleados.
+% ============================================================================
+\chapter{Metodología}
+
+\section{Área de estudio y diseño experimental}
+La investigación se llevó a cabo en [ubicación geográfica y coordenadas], durante el periodo comprendido entre [fecha inicio] y [fecha fin]. El procedimiento siguió una secuencia de pasos inductivos y deductivos orientados a verificar la hipótesis planteada.
+
+\section{Material, equipo y personal}
+Para el levantamiento y procesamiento de los datos se empleó el siguiente equipamiento y software:
+\begin{itemize}
+  \item Receptores GNSS de doble frecuencia / estación total / imágenes satelitales [especificar modelo y precisión].
+  \item Software de procesamiento y ajuste matemático [especificar versión].
+  \item Personal colaborador integrado por [especificar participantes o brigada].
+\end{itemize}
+
+\section{Procedimiento y formulación matemática}
+% Todas las fórmulas deben escribirse con editor de ecuaciones, centradas y
+% numeradas consecutivamente en todo el documento (Anexo 2).
+Los pesos estadísticos utilizados en el ajuste altimétrico se calcularon mediante la relación inversa a la longitud de cada línea de nivelación, tal como se expresa en la Ecuación~\eqref{eq:pesos}:
+
+\begin{equation}
+  P_i = \frac{c}{L_i}
+  \label{eq:pesos}
+\end{equation}
+
+donde $P_i$ representa el peso asignado a la observación $i$, $c$ es una constante de proporcionalidad y $L_i$ corresponde a la longitud medida en metros.

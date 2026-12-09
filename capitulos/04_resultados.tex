@@ -1,0 +1,58 @@
+% ============================================================================
+% CAPÍTULO 4. RESULTADOS Y ANÁLISIS (Sección 15 y Anexo 1)
+% Nota de la guía: describir primero la idea principal y luego el detalle.
+% NO incluir conclusiones ni sugerencias aquí (van en el Capítulo 5).
+% ============================================================================
+\chapter{Resultados y análisis}
+
+\section{Presentación de resultados}
+Los datos recolectados se sometieron al tratamiento estadístico y ajuste descrito en el capítulo anterior. En la Tabla~\ref{tab:ajuste_altimetrico} se muestran los valores requeridos para el ajuste matemático del sistema de control altimétrico (ejemplo tomado del formato de la Guía FACITE, p.~10).
+
+% Ejemplo de tabla conforme al Anexo 2:
+% - Título centrado ARRIBA, Arial 12pt, negritas solo en "Tabla N."
+\begin{table}[ht]
+  \centering
+  \caption{Determinación de los valores requeridos para el ajuste matemático de un sistema de control altimétrico}
+  \label{tab:ajuste_altimetrico}
+  \begin{tabular}{@{}ccccc@{}}
+    \toprule
+    Vértice inicial & Vértice final & Desnivel medido (m) & Longitud (m) & Pesos \\
+    \midrule
+    I   & II  & $-4.4406$ & 4319.76 & 0.470 \\
+    II  & III & $0.2145$  & 462.46  & 4.389 \\
+    III & IV  & $6.9078$  & 1449.64 & 1.400 \\
+    V   & VI  & $-4.9925$ & 809.69  & 2.507 \\
+    V   & IV  & $-2.9946$ & 810.73  & 2.504 \\
+    \bottomrule
+  \end{tabular}
+  \fuentetabla{Elaboración propia con datos de campaña (ejemplo Guía FACITE).}
+\end{table}
+
+\section{Análisis gráfico}
+% Ejemplo de figura conforme al Anexo 2:
+% - Título centrado ABAJO, Arial 12pt, negritas solo en "Figura N."
+% - Tamaño recomendado: no superar el 50% del campo (excepto mapas).
+Como se observa en la Figura~\ref{fig:ejemplo_resultados}, el comportamiento de los residuales confirma la consistencia del ajuste realizado.
+
+\begin{figure}[ht]
+  \centering
+  % Reemplaza este bloque por: \includegraphics[width=0.75\textwidth]{tu_grafica.png}
+  \fbox{\parbox[c][4.5cm][c]{0.72\textwidth}{\centering\small
+    \textbf{[Ejemplo de espacio para gráfica o fotografía]}\\[6pt]
+    Guarda tus imágenes en \texttt{figuras/} y usa:\\
+    \texttt{\textbackslash includegraphics[width=0.75\textbackslash textwidth]\{nombre.png\}}\\
+    (Máximo 50\% del campo de la hoja, excepto mapas).
+  }}
+  \caption{Distribución de residuales del ajuste de la red de control}
+  \label{fig:ejemplo_resultados}
+  \fuentetabla{Elaboración propia.}
+\end{figure}
+
+El error medio cuadrático global se evaluó conforme a la Ecuación~\eqref{eq:rmse}:
+
+\begin{equation}
+  \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} v_i^2}
+  \label{eq:rmse}
+\end{equation}
+
+donde $v_i$ corresponde al residual de cada observación y $n$ al número total de observaciones procesadas.

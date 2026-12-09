@@ -1,0 +1,84 @@
+% ============================================================================
+% 1. PORTADA OFICIAL (Anexo 3 — Sin número de página)
+% ============================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.5cm}
+
+  % Escudo de la UAS (Águila desplegando las alas)
+  % Coloca el archivo "escudo_uas.png" dentro de la carpeta figuras/
+  \IfFileExists{figuras/escudo_uas.png}{%
+    \includegraphics[width=4.2cm]{figuras/escudo_uas.png}\par
+  }{%
+    \fbox{\parbox[c][4.2cm][c]{4.2cm}{\centering\small\textbf{ESCUDO UAS}\\(Águila desplegando las alas)\\\vspace{4pt}\scriptsize Colocar en:\\\texttt{figuras/escudo\_uas.png}}}\par
+  }
+
+  \vspace{0.8cm}
+  {\fontsize{14}{17}\selectfont \textbf{Universidad Autónoma de Sinaloa} \par}
+  \vspace{0.2cm}
+  {\fontsize{13}{16}\selectfont Facultad de Ciencias de la Tierra y el Espacio \par}
+
+  \vspace{2.2cm}
+  % Título del proyecto: centrado, MAYÚSCULAS, Arial 12 pt y negritas (Anexo 2)
+  {\fontsize{12}{16}\selectfont \textbf{\TituloTesis} \par}
+
+  \vspace{1.6cm}
+  {\fontsize{13}{16}\selectfont \GradoAcademico \par}
+
+  \vspace{2.4cm}
+  {\fontsize{12}{15}\selectfont \NombreAlumno \par}
+  \vspace{0.8cm}
+  {\fontsize{12}{15}\selectfont \NombreDirector \par}
+
+  \vfill
+  {\fontsize{12}{15}\selectfont \LugarFecha \par}
+  \vspace*{0.6cm}
+\end{titlepage}
+
+% ============================================================================
+% 2. HOJA DE TÍTULO (Anexo 1)
+% ============================================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{3cm}
+  {\fontsize{12}{16}\selectfont \textbf{\TituloTesis} \par}
+  \vspace{2cm}
+  {\normalsize Tesis que para obtener el grado de \par}
+  \vspace{0.4cm}
+  {\normalsize \textbf{\GradoAcademico} \par}
+  \vspace{1.8cm}
+  {\normalsize Presenta: \par}
+  \vspace{0.3cm}
+  {\normalsize \textbf{\NombreAlumno} \par}
+  \vspace{1.5cm}
+  {\normalsize Director(es) de tesis: \par}
+  \vspace{0.3cm}
+  {\normalsize \textbf{\NombreDirector} \par}
+  \vfill
+  {\normalsize \LugarFecha \par}
+\end{center}
+\clearpage
+
+% ============================================================================
+% 3. OFICIO DE APROBACIÓN DEL TEMA DE TESIS (Anexo 1)
+% ============================================================================
+% Cuando cuentes con el PDF escaneado del oficio emitido por el comité de
+% titulación de la Facultad, guárdalo en figuras/oficio_aprobacion.pdf y
+% descomenta la línea siguiente (comentando el bloque de texto provisional):
+% \includepdf[pages=1]{figuras/oficio_aprobacion.pdf}
+
+\chapter*{Oficio de aprobación del tema de tesis}
+\addcontentsline{toc}{chapter}{Oficio de aprobación del tema de tesis}
+
+\vspace{2cm}
+\begin{center}
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{1.5cm}
+    \textbf{[Espacio reservado para el Oficio de Aprobación del Tema de Tesis]}\\[10pt]
+    Emitido por el Comité de Titulación de la Facultad de Ciencias de la Tierra y el Espacio.\\[10pt]
+    \small Para incrustar el PDF oficial automáticamente, guarda el archivo en \texttt{figuras/oficio\_aprobacion.pdf} y descomenta \texttt{\textbackslash includepdf} en \texttt{preliminares/00\_portada.tex}.
+    \vspace{1.5cm}
+  }}
+\end{center}
+\clearpage
