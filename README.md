@@ -4,6 +4,16 @@ Plantilla modular en LaTeX para la elaboración de tesis de licenciatura y maest
 
 ---
 
+## Contexto y por qué existe esta plantilla
+
+No existe una plantilla única institucional de la UAS en Word, GitHub ni en la galería de Overleaf, ya que además del *Reglamento General de Titulación*, cada unidad académica define sus propios lineamientos de portada, márgenes, tipografía y estilo de citas.
+
+- **Referencia oficial de tesis aprobadas:** El [Repositorio Institucional Buelna](https://tesis.uas.edu.mx) permite consultar y descargar tesis recientes filtradas por facultad o licenciatura para verificar su estructura real, hojas preliminares y numeración.
+- **Criterios base compartidos en la UAS:** El *Reglamento General de Titulación* establece un mínimo de **80 cuartillas** para tesis individuales de licenciatura; en formato suele pedirse hoja carta, Arial o Times New Roman de 12 pt, interlineado de 1.5 o doble, texto justificado, margen izquierdo amplio (≥ 3 cm para empastado) y anexos administrativos (hojas de aprobación, dictamen y carta de cesión de derechos).
+- **Recomendación práctica:** Antes de maquetar la versión final, confirma directamente con la Coordinación de Titulación de tu facultad o con tu director(a) de tesis la guía de estilo vigente y los formatos administrativos internos (como el oficio de aprobación y la carta de cesión de derechos).
+
+---
+
 ## Especificaciones de formato implementadas
 
 - **Tamaño de hoja:** Carta (`21.59 cm × 27.94 cm`).
